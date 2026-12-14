@@ -1,0 +1,129 @@
+name: Build unsigned release APK
+
+# Builds YS-Contacts on a GitHub runner and leaves the unsigned release APK as a
+# workflow artifact. No signing key is used here, not even the debug one.
+#
+# To install, sign the artifact on the machine that holds a key:
+#
+#     apksigner sign --ks my-release.jks --out YS-Contacts.apk \
+#         app-release-unsigned.apk
+#     adb install -r YS-Contacts.apk
+#
+# Gradle already zipaligns the unsigned output (4-byte, with uncompressed .so
+# entries), so apksigner can run on it directly. Do not zipalign afterwards:
+# it rewrites the archive and invalidates the signature.
+#
+# The bundled keystore is deliberately not used in CI. Local builds can opt in
+# with -Pys.sign=true, while -Pys.unsigned=true forces an unsigned build so the
+# committed tree builds exactly what is uploaded.
+
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Read the version
+        id: version
+        run: |
+          set -euo pipefail
+          NAME=$(awk -F'"' '/^[[:space:]]*versionName = / { print $2; exit }' app/build.gradle.kts)
+          CODE=$(awk -F'= *' '/^[[:space:]]*versionCode = / { print $2; exit }' app/build.gradle.kts)
+          if [ -z "$NAME" ] || [ -z "$CODE" ]; then
+            echo "Could not read versionName/versionCode from app/build.gradle.kts" >&2
+            exit 1
+          fi
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "code=${CODE}" >> "$GITHUB_OUTPUT"
+          echo "Building YS-Contacts ${NAME} (${CODE}), unsigned"
+
+      # The two JVM suites that do not depend on the runner's font rasterisation.
+      # Paparazzi snapshot tests are a local design tool and are not run here.
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest \
+            --tests "com.ys.contacts.data.ModelLogicTest" \
+            --tests "com.ys.contacts.data.VCardCodecTest" \
+            --no-daemon --stacktrace
+
+      - name: Build the unsigned release APK
+        run: ./gradlew :app:assembleRelease -Pys.unsigned=true --no-daemon --stacktrace
+
+      # Two independent checks, because "unsigned" is the whole point of this
+      # workflow and a silently signed APK would still install.
+      - name: Verify the APK is unsigned and aligned
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/release/app-release-unsigned.apk
+          test -f "$APK" || { echo "$APK not found" >&2; exit 1; }
+
+          if unzip -l "$APK" | grep -qiE 'META-INF/[^/]*\.(RSA|DSA|EC|SF)$'; then
+            echo "APK contains a signature block; refusing to upload" >&2
+            exit 1
+          fi
+
+          BT=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -1)
+          if "$BT/apksigner" verify "$APK" >/dev/null 2>&1; then
+            echo "apksigner accepted the APK; it is signed" >&2
+            exit 1
+          fi
+          "$BT/zipalign" -c -p 4 "$APK"
+
+          echo "unsigned, 4-byte aligned, $(stat -c%s "$APK") bytes"
+
+      # The exact source tree that produced this APK.
+      - name: Package the source
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=YS-Contacts/ \
+            -o "YS-Contacts-${{ steps.version.outputs.name }}-source.zip" HEAD
+
+      - name: Show checksums
+        run: |
+          sha256sum app/build/outputs/apk/release/app-release-unsigned.apk \
+                    "YS-Contacts-${{ steps.version.outputs.name }}-source.zip" \
+            | tee SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YS-Contacts-${{ steps.version.outputs.name }}-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YS-Contacts-${{ steps.version.outputs.name }}-source
+          path: YS-Contacts-${{ steps.version.outputs.name }}-source.zip
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YS-Contacts-${{ steps.version.outputs.name }}-checksums
+          path: SHA256SUMS.txt
+          if-no-files-found: error
+
+      # Keeps crash reports from the minified build readable.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YS-Contacts-${{ steps.version.outputs.name }}-mapping
+          path: app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn

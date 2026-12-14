@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Priv-app allowlist for YS-Contacts (com.ys.contacts).
+
+  Install as /system/etc/permissions/privapp-permissions-com.ys.contacts.xml
+  (or /product/etc/permissions/...) alongside the APK in /system/priv-app/YS-Contacts/.
+  The app works as a normal user app too; this signature|privileged permission is
+  an optional accelerator, never a hard requirement.
+-->
+<permissions>
+    <privapp-permissions package="com.ys.contacts">
+        <permission name="android.permission.GET_ACCOUNTS_PRIVILEGED"/>
+    </privapp-permissions>
+</permissions>

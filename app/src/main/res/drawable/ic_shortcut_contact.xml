@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcut icon: the same red Samsung Contacts mark at 48dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="144"
+    android:viewportHeight="144">
+    <path
+        android:pathData="M127.132 16C113.925 2.7 94.129 0 72 0C49.87 0 30.074 2.7 16.867 16C6.341 26.6 0 43.934 0 72C0 100.066 6.342 117.4 16.869 128.001C30.076 141.299 49.871 144 72 144C94.127 144 113.923 141.299 127.13 128.001C137.658 117.4 144 100.066 144 72C144 43.934 137.659 26.601 127.132 16Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="0"
+                android:endY="144"
+                android:type="linear">
+                <item android:color="#FFFF5555" android:offset="0" />
+                <item android:color="#FFFF3C3C" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFD42222"
+        android:pathData="M72,18a54,54 0,1 0,0 108a54,54 0,1 0,0 -108z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M84.7718 55.8158C84.825 59.1384 83.4956 62.3548 81.1026 64.7407C78.7096 67.1266 75.4481 68.4873 72.0093 68.5403C70.3076 68.5226 68.6414 68.1692 67.0638 67.5154C65.504 66.8615 64.0858 65.9247 62.8983 64.7407C61.7108 63.5566 60.7712 62.1604 60.1508 60.6229C59.5303 59.0854 59.2114 57.4594 59.2291 55.7982C59.1759 52.4756 60.5053 49.2592 62.8983 46.8733C65.2913 44.4874 68.5705 43.1266 71.9916 43.0737C75.4304 43.1266 78.6919 44.4876 81.0849 46.8733C83.4779 49.2592 84.7896 52.4756 84.7541 55.7982L84.7718 55.8158Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M44.2519,95.4819a27.7481,19.415 0,1 0,55.4962 0a27.7481,19.415 0,1 0,-55.4962 0z" />
+</vector>

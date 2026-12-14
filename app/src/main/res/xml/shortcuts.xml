@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_app_mark"
+        android:shortcutId="shortcut-add-contact"
+        android:shortcutShortLabel="@string/shortcut_add_contact"
+        android:shortcutLongLabel="@string/shortcut_add_contact">
+        <intent
+            android:action="android.intent.action.INSERT"
+            android:data="content://com.android.contacts/contacts"
+            android:targetClass="com.ys.contacts.MainActivity"
+            android:targetPackage="com.ys.contacts" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_app_mark"
+        android:shortcutId="shortcut-search"
+        android:shortcutShortLabel="@string/shortcut_search"
+        android:shortcutLongLabel="@string/shortcut_search">
+        <intent
+            android:action="com.ys.contacts.action.SEARCH"
+            android:targetClass="com.ys.contacts.MainActivity"
+            android:targetPackage="com.ys.contacts" />
+    </shortcut>
+</shortcuts>

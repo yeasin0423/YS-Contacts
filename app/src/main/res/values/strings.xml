@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YS-Contacts</string>
+    <string name="launcher_name">Contacts</string>
+    <string name="app_mark">YS-Contacts</string>
+    <string name="contacts_file_provider_authority" translatable="false">com.ys.contacts.files</string>
+    <string name="shortcut_add_contact">Add contact</string>
+    <string name="shortcut_search">Search contacts</string>
+    <string name="shortcut_favorites">Favorites</string>
+    <string name="shortcut_dial_contact">Direct dial</string>
+    <string name="shortcut_message_contact">Direct message</string>
+    <string name="shortcut_contact">Contact</string>
+</resources>

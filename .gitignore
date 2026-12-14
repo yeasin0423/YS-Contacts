@@ -1,0 +1,16 @@
+# Gradle and Android build output
+.gradle/
+build/
+app/build/
+.kotlin/
+local.properties
+captures/
+
+# IDE
+.idea/
+*.iml
+
+# The release key. It ships in the distributed zip so a local
+# ./gradlew assembleRelease is installable, but it must not be pushed: a public
+# copy of the key lets anyone publish an update Android will accept.
+keystore/

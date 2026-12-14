@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foreground layer: the darker red disc and white person of the Samsung
+     Contacts mark, scaled to half of the 144-unit source artwork so the disc
+     fills 75% of the 72dp visible area, exactly as in the original. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="18"
+        android:translateY="18">
+        <path
+            android:fillColor="#D42222"
+            android:pathData="M72,18a54,54 0,1 0,0 108a54,54 0,1 0,0 -108z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M84.7718 55.8158C84.825 59.1384 83.4956 62.3548 81.1026 64.7407C78.7096 67.1266 75.4481 68.4873 72.0093 68.5403C70.3076 68.5226 68.6414 68.1692 67.0638 67.5154C65.504 66.8615 64.0858 65.9247 62.8983 64.7407C61.7108 63.5566 60.7712 62.1604 60.1508 60.6229C59.5303 59.0854 59.2114 57.4594 59.2291 55.7982C59.1759 52.4756 60.5053 49.2592 62.8983 46.8733C65.2913 44.4874 68.5705 43.1266 71.9916 43.0737C75.4304 43.1266 78.6919 44.4876 81.0849 46.8733C83.4779 49.2592 84.7896 52.4756 84.7541 55.7982L84.7718 55.8158Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M44.2519,95.4819a27.7481,19.415 0,1 0,55.4962 0a27.7481,19.415 0,1 0,-55.4962 0z" />
+    </group>
+</vector>
